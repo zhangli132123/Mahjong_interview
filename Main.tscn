@@ -1,0 +1,208 @@
+[gd_scene load_steps=2 format=3 uid="uid://bqhqxvxqxqxqx"]
+
+[ext_resource type="Script" uid="uid://bj51gyoeteynh" path="res://scripts/UI_test.gd" id="1_1a2b3"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UI" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1a2b3")
+
+[node name="Status" type="Label" parent="UI"]
+layout_mode = 2
+text = "未连接"
+horizontal_alignment = 1
+
+[node name="GameArea" type="HSplitContainer" parent="UI"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftPanel" type="VBoxContainer" parent="UI/GameArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayersInfo" type="VBoxContainer" parent="UI/GameArea/LeftPanel"]
+layout_mode = 2
+
+[node name="PlayersLabel" type="Label" parent="UI/GameArea/LeftPanel/PlayersInfo"]
+layout_mode = 2
+text = "玩家信息:"
+
+[node name="Player1" type="Label" parent="UI/GameArea/LeftPanel/PlayersInfo"]
+layout_mode = 2
+text = "玩家1: 等待中"
+
+[node name="Player2" type="Label" parent="UI/GameArea/LeftPanel/PlayersInfo"]
+layout_mode = 2
+text = "玩家2: 等待中"
+
+[node name="Player3" type="Label" parent="UI/GameArea/LeftPanel/PlayersInfo"]
+layout_mode = 2
+text = "玩家3: 等待中"
+
+[node name="Player4" type="Label" parent="UI/GameArea/LeftPanel/PlayersInfo"]
+layout_mode = 2
+text = "玩家4: 等待中"
+
+[node name="GameInfo" type="VBoxContainer" parent="UI/GameArea/LeftPanel"]
+layout_mode = 2
+
+[node name="GameInfoLabel" type="Label" parent="UI/GameArea/LeftPanel/GameInfo"]
+layout_mode = 2
+text = "游戏信息:"
+
+[node name="CurrentRound" type="Label" parent="UI/GameArea/LeftPanel/GameInfo"]
+layout_mode = 2
+text = "当前局数: 0/12"
+
+[node name="CurrentPlayer" type="Label" parent="UI/GameArea/LeftPanel/GameInfo"]
+layout_mode = 2
+text = "当前玩家: 无"
+
+[node name="DeckCount" type="Label" parent="UI/GameArea/LeftPanel/GameInfo"]
+layout_mode = 2
+text = "剩余牌数: 0"
+
+[node name="RightPanel" type="VBoxContainer" parent="UI/GameArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HandCards" type="VBoxContainer" parent="UI/GameArea/RightPanel"]
+layout_mode = 2
+
+[node name="HandCardsLabel" type="Label" parent="UI/GameArea/RightPanel/HandCards"]
+layout_mode = 2
+text = "手牌:"
+
+[node name="HandCardsContainer" type="HBoxContainer" parent="UI/GameArea/RightPanel/HandCards"]
+layout_mode = 2
+
+[node name="PublicCards" type="VBoxContainer" parent="UI/GameArea/RightPanel"]
+layout_mode = 2
+
+[node name="PublicCardsLabel" type="Label" parent="UI/GameArea/RightPanel/PublicCards"]
+layout_mode = 2
+text = "公开牌组:"
+
+[node name="PengCards" type="VBoxContainer" parent="UI/GameArea/RightPanel/PublicCards"]
+layout_mode = 2
+
+[node name="PengLabel" type="Label" parent="UI/GameArea/RightPanel/PublicCards/PengCards"]
+layout_mode = 2
+text = "碰牌:"
+
+[node name="PengContainer" type="HBoxContainer" parent="UI/GameArea/RightPanel/PublicCards/PengCards"]
+layout_mode = 2
+
+[node name="GangCards" type="VBoxContainer" parent="UI/GameArea/RightPanel/PublicCards"]
+layout_mode = 2
+
+[node name="GangLabel" type="Label" parent="UI/GameArea/RightPanel/PublicCards/GangCards"]
+layout_mode = 2
+text = "杠牌:"
+
+[node name="GangContainer" type="HBoxContainer" parent="UI/GameArea/RightPanel/PublicCards/GangCards"]
+layout_mode = 2
+
+[node name="DiscardedCards" type="VBoxContainer" parent="UI/GameArea/RightPanel"]
+layout_mode = 2
+
+[node name="DiscardedLabel" type="Label" parent="UI/GameArea/RightPanel/DiscardedCards"]
+layout_mode = 2
+text = "打出的牌:"
+
+[node name="DiscardedContainer" type="GridContainer" parent="UI/GameArea/RightPanel/DiscardedCards"]
+layout_mode = 2
+columns = 10
+
+[node name="ActionButtons" type="HBoxContainer" parent="UI"]
+layout_mode = 2
+
+[node name="DrawButton" type="Button" parent="UI/ActionButtons"]
+layout_mode = 2
+disabled = true
+text = "摸牌"
+
+[node name="PengButton" type="Button" parent="UI/ActionButtons"]
+layout_mode = 2
+disabled = true
+text = "碰"
+
+[node name="GangButton" type="Button" parent="UI/ActionButtons"]
+layout_mode = 2
+disabled = true
+text = "杠"
+
+[node name="WinButton" type="Button" parent="UI/ActionButtons"]
+layout_mode = 2
+disabled = true
+text = "胡"
+
+[node name="PassButton" type="Button" parent="UI/ActionButtons"]
+layout_mode = 2
+disabled = true
+text = "过"
+
+[node name="Chat" type="RichTextLabel" parent="UI"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+bbcode_enabled = true
+text = "[color=gray]欢迎使用麻将游戏！[/color]"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI"]
+layout_mode = 2
+
+[node name="Message" type="LineEdit" parent="UI/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "输入消息..."
+editable = false
+
+[node name="Send" type="Button" parent="UI/HBoxContainer"]
+layout_mode = 2
+disabled = true
+text = "发送"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI"]
+layout_mode = 2
+
+[node name="Server" type="Button" parent="UI/HBoxContainer2"]
+layout_mode = 2
+text = "启动服务端"
+
+[node name="JoinIP" type="LineEdit" parent="UI/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "服务器IP (默认127.0.0.1)"
+
+[node name="Join" type="Button" parent="UI/HBoxContainer2"]
+layout_mode = 2
+text = "加入游戏"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="UI"]
+layout_mode = 2
+
+[node name="ReadyButton" type="Button" parent="UI/HBoxContainer3"]
+layout_mode = 2
+disabled = true
+text = "准备"
+
+[node name="ReadyStatus" type="Label" parent="UI/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "等待分配房间..."
